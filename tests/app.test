@@ -1,0 +1,80 @@
+/*import assert from 'node:assert/strict';
+import { after, before, describe, it } from 'node:test';
+import http from 'node:http';
+
+import { createApp } from '../src/app.js';
+
+let app;
+let baseUrl;
+
+before(async () => {
+  app = createApp();
+
+  await new Promise((resolve, reject) => {
+    app.listen(0, resolve);
+    app.once('error', reject);
+  });
+
+  const address = app.address();
+  baseUrl = `http://127.0.0.1:${address.port}`;
+});
+
+after(async () => {
+  await new Promise((resolve, reject) => {
+    app.close(resolve);
+    app.once('error', reject);
+  });
+});
+
+async function fetchJson(url, options = {}) {
+  const response = await fetch(url, {
+    method: options.method || 'GET',
+    headers: options.headers || {},
+    body: options.body,
+  });
+
+  return {
+    status: response.status,
+    json: await response.json(),
+  };
+}
+
+describe('API', () => {
+  it('returns ok from /health', async () => {
+    const result = await fetchJson(`${baseUrl}/health`);
+
+    assert.equal(result.status, 200);
+    assert.deepEqual(result.json, { status: 'ok' });
+  });
+
+  it('echoes JSON from POST /echo', async () => {
+    const body = { message: 'hello' };
+
+    const result = await fetchJson(`${baseUrl}/echo`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+
+    assert.equal(result.status, 200);
+    assert.deepEqual(result.json, { received: body });
+  });
+
+  it('returns 404 for unknown route', async () => {
+    const result = await fetchJson(`${baseUrl}/nope`);
+
+    assert.equal(result.status, 404);
+    assert.deepEqual(result.json, { error: 'Not found' });
+  });
+
+  it('returns 400 for invalid JSON on POST /echo', async () => {
+    const result = await fetchJson(`${baseUrl}/echo`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: '{bad json',
+    });
+
+    assert.equal(result.status, 400);
+    assert.deepEqual(result.json, { error: 'Invalid JSON' });
+  });
+});//*/

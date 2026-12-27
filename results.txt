@@ -1,0 +1,20 @@
+{
+  success: true,
+  message: 'Assessment submitted successfully',
+  requestId: 'cle1::gdfmm-1798406008707-f6c8bc907170',
+  results: {
+    score: 100,
+    percentage: 100,
+    status: 'PASS',
+    breakdown: { high_risk: [Object], fever: [Object], data_quality: [Object] },
+    feedback: { strengths: [Array], issues: [] },
+    attempt_number: 1,
+    max_attempts: 3,
+    remaining_attempts: 2,
+    is_personal_best: true,
+    best_score: 100,
+    best_attempt_number: 1,
+    can_resubmit: true,
+    processed_in_ms: 217
+  }
+}

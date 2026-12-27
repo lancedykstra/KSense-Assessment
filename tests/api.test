@@ -1,0 +1,16 @@
+/*const test = require('node:test');
+const assert = require('node:assert/strict');
+const { inRange } = require('../api.cjs');
+
+test('Determines if number is in range', () => {
+	assert.strictEqual(inRange(50, 40, 60), true);
+	assert.strictEqual(inRange(20, 40, 60), false);
+	assert.strictEqual(inRange(40, 40, 60), true);
+	assert.strictEqual(inRange(39, 40, 60), false);
+	assert.strictEqual(inRange(60, 40, 60), true);
+	assert.strictEqual(inRange(61, 40, 60), false);
+});
+
+test('Determines if parameter exists or empty', () => {
+	assert.strictEqual(badData({}, 'name'), true);
+});//*/

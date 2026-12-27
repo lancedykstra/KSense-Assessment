@@ -1,0 +1,23 @@
+{
+	"name":"ksense-api",
+	"version":"1.0.0",
+	"type":"module",
+	"scripts":{
+		"dev":"node --env-file=.env src/server.js",
+		"test":"jest",
+		"test:coverage":"jest --coverage"
+	},
+	"jest":{
+		"testEnvironment":"node",
+		"testMatch":[
+			"**/*.test.js",
+			"**/*.test.cjs"
+		]
+	},
+	"dependencies":{
+		"dotenv":"^18.0.10"
+	},
+	"devDependencies":{
+		"jest":"^30.5.2"
+	}
+}
